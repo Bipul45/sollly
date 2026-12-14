@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Handlee&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;overflow-x:hidden;overflow-y:auto;min-height:100vh;font-family:'Handlee',cursive;
+background:linear-gradient(135deg,#4a148c,#8e44ad) fixed;
+}
+.page{
+display:none;height:100vh;height:100dvh;align-items:center;justify-content:center;padding:52px 10px 10px;
+animation:fade .7s ease;
+}
+.active{display:flex}
+.card{
+width:min(96%,700px);height:100%;max-height:820px;display:flex;flex-direction:column;justify-content:center;
+background:rgba(243,229,255,.94);
+backdrop-filter:blur(10px);
+border-radius:30px;
+padding:14px 12px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,.12);
+}
+.type{font-size:clamp(1.2rem,5.2vw,2rem);color:#6a1b9a;min-height:2.6em;display:flex;align-items:center;justify-content:center;line-height:1.25}
+.bottom{font-size:clamp(1.05rem,4.6vw,1.5rem);color:#7b1fa2;min-height:2.6em;display:flex;align-items:center;justify-content:center;line-height:1.25}
+.gifbox{
+height:240px;margin:15px 0;display:flex;align-items:center;justify-content:center;
+border:3px dashed #9c4dcc;border-radius:20px;background:#fbf5ff;
+}
+.gifbox img{max-width:100%;max-height:100%;border-radius:15px}
+.gifbox.photo{flex:1 1 0;min-height:0;height:auto;margin:6px 0;border:none;background:none}
+.gifbox.photo img{width:100%;height:100%;object-fit:contain}
+.btn{
+background:#7b1fa2;color:white;border:none;border-radius:30px;
+padding:12px 20px;font-size:16px;cursor:pointer;flex:none;margin-top:6px
+}
+#musicBtn{position:fixed;top:10px;left:10px;z-index:99}
+.progress{position:fixed;top:12px;right:15px;color:#fff;font-size:20px;font-weight:bold}
+.heart{position:fixed;bottom:-20px;animation:float 6s linear infinite}
+.heart.sorry{color:#fff;font-weight:bold;white-space:nowrap;text-shadow:0 0 8px #ff4f9a,0 0 14px #ff4f9a;pointer-events:none}
+@keyframes float{to{transform:translateY(-110vh);opacity:0}}
+@keyframes fade{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.cursor{animation:blink 1s infinite}
+@keyframes blink{50%{opacity:0}}
+#kissModal{display:none;position:fixed;inset:0;z-index:100000;background:rgba(40,0,60,.7);align-items:center;justify-content:center;padding:20px}
+#kissModal.show{display:flex}
+#kissModal .box{background:#f3e5ff;border-radius:22px;padding:28px 22px;max-width:340px;text-align:center;color:#6a1b9a;font-size:20px;font-weight:bold;box-shadow:0 10px 40px rgba(0,0,0,.4);animation:fade .3s}
+#kissModal .box div{font-size:48px;margin-bottom:8px}
+#kissModal button{margin-top:18px;border:none;background:#7b1fa2;color:#fff;font-size:17px;padding:10px 28px;border-radius:25px}
+</style>
+</head>
+<body>
+
+<div id="kissModal"><div class="box"><div>😘</div>Yeah! You have successfully sent 100 times kiss to your baandru 😘<br><button onclick="document.getElementById('kissModal').classList.remove('show')">OK</button></div></div>
+<div class="progress" id="progress">1/9</div>
+
+<audio id="bgMusic" src="song.mp3" autoplay loop preload="auto"></audio>
+
+<button id="musicBtn">🎵 Music</button>
+
+<div id="pages"></div>
+
+<script>
+const pagesData=[
+["I'm sorry mera baccha","p01.png",""],
+["Jab tum baat nahi karty","p02.png","tou yaha DARD hota hy.. hehe"],
+["I'm sorry YAARA... Maaf kar de Please ♥","p03.png","Kaan pakad ke maafi mangta hu !!"],
+["","p04.png","Love Heals Everything!!"],
+ ["","p05.png","No one lights up my world like you.... I ❤️ U"],
+["Thank you for making me feel SAFE!","p06.png",""],
+["Will you be 'MINE'","p07.png","FOREVER!!!"],
+["","p08.png","I Love You with all my HEART!"],
+["","p09.png","I am sticking with you forever and always!"],
+["Tumhe nazar na","p10.png","lage kisi ki"],
+["you're important...","p11.png",""],
+["I love you thiiissssss much","p12.png",""],
+];
+const holder=document.getElementById('pages');
+
+pagesData.forEach((p,i)=>{
+holder.innerHTML+=`
+<div class="page ${i===0?'active':''}">
+<div class="card">
+${p[0]?`<div class="type" id="top${i}"></div>`:''}
+<div class="gifbox${p[1].endsWith('.png')?' photo':''}">${p[1]?`<img src="${p[1]}" alt="">`:''}</div>
+${p[2]?`<div class="bottom" id="bottom${i}"></div>`:''}
+${i<pagesData.length-1?'<button class="btn" onclick="nextPage()">Move With Your Smile 😊</button>':'<button class="btn" onclick="sendKiss()">send bohot sara kiss 😘😘 to baandruu</button>'}
+</div>
+</div>`;
+});
+
+let current=0;
+const pages=document.querySelectorAll('.page');
+
+function typeText(id,text,speed=55){
+const el=document.getElementById(id);
+el.innerHTML='<span class="cursor">|</span>';
+let i=0;
+function run(){
+ if(i<text.length){
+   el.innerHTML=text.slice(0,i+1)+'<span class="cursor">|</span>';
+   i++;
+   setTimeout(run,speed);
+ }else{
+   el.innerHTML=text;
+ }
+}
+run();
+}
+
+function startTyping(index){
+if(true){
+if(pagesData[index][0])typeText('top'+index,pagesData[index][0],55);
+if(pagesData[index][2])typeText('bottom'+index,pagesData[index][2],55);
+}
+document.getElementById('progress').innerText=(index+1)+"/"+pagesData.length;
+}
+
+startTyping(0);
+
+function nextPage(){
+pages[current].classList.remove('active');
+current++;
+if(current<pages.length){
+pages[current].classList.add('active');
+window.scrollTo(0,0);
+startTyping(current);
+}
+}
+
+const m=document.getElementById('bgMusic');
+m.play().catch(()=>{});
+const events=['click','touchend','keydown'];
+function firstTap(e){
+events.forEach(n=>document.removeEventListener(n,firstTap,true));
+if(e.target.id!=='musicBtn'&&m.paused)m.play().catch(()=>{});
+}
+events.forEach(n=>document.addEventListener(n,firstTap,true));
+document.getElementById('musicBtn').onclick=()=>{
+if(m.paused)m.play();else m.pause();
+};
+
+function sendKiss(){
+document.getElementById('kissModal').classList.add('show');
+for(let k=0;k<25;k++){
+let e=document.createElement('div');
+e.className='heart';e.textContent='😘';
+e.style.left=Math.random()*95+'vw';
+e.style.fontSize=(22+Math.random()*22)+'px';
+e.style.animationDelay=(Math.random()*1.5)+'s';
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),8000);
+}
+}
+let n=0;
+setInterval(()=>{
+n++;
+let h=document.createElement('div');
+h.className='heart';
+if(n%2===0){
+h.className='heart sorry';
+h.textContent=['Sorry babe','Sorry Bharti','Sorry babe','Sorry Bharti','Sorry babe','Sorry Bharti','Sorry babe 🥺','Sorry Bharti 🥺','Maaf kar do'][Math.floor(Math.random()*4)];
+h.style.left=Math.random()*75+'vw';
+h.style.fontSize=(16+Math.random()*10)+'px';
+}else{
+h.innerHTML='❤️';
+h.style.left=Math.random()*100+'vw';
+h.style.fontSize=(15+Math.random()*20)+'px';
+}
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},350);
+</script>
+</body>
+</html>
